@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Notes</title>
+    <link rel="stylesheet" href="index.css">
+    
+
+    <script src="index.js" defer></script>
+</head>
+<body>
+    
+    <header>
+        <h1><a href="index.html" id="homePage">On Quack 🦆</a></h1>
+        <div>
+            <a href="to-do-section.html" class="page-sections">Your Tasks</a>
+            <!--<button id="themeToggleBtn" class="theme-toggle-btn">🌙</button>-->
+        </div>
+    </header>
+
+    <main id="notesContainer"></main>
+
+    <dialog id="noteDialog" class="dialognotes">
+        <div class="mainDialog">
+            <div class="dialog-content">
+                <div class="dialog-header">
+                    <h2 class="dialog-title" id="dialogTitle"></h2>
+                    <button type="button" class="close-btn">×</button>
+                </div>
+                <form id="noteForm">
+                    <div id="noteTitle">
+                        <label for="noteTitleField" class="form-label">Title</label>
+                        <input type="text" placeholder="Enter note title..." id="noteTitleField" class="form-Title" required>
+                    </div>
+                    <div id="note-content">
+                        <label for="noteContent" class="form-label">Content</label>
+                        <textarea placeholder="Enter note content..." id="noteContent" class="form-TextArea" maxlength="1500"></textarea>
+                    </div>
+                    <div class="dialog-actions">
+                        <button type="button" class="cancel-btn">Cancel</button>
+                        <button type="submit" class="save-btn">Save Note</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </dialog>
+
+    <dialog id="noteDialog2" class="dialognotes">
+        <div class="mainDialog">
+            <div class="dialog-content">
+                <div class="dialog-header">
+                    <h2 class="note-title" id="ex-Title"></h2>
+                    <button type="button" class="close-btn">×</button>
+                </div>
+                <div class="dialog-body">
+                    <p id="ex-Content"></p>
+                    <div class="dialog-actions">
+                        <p id="ex-Date"></p>
+                        <button type="button" class="cancel-btn">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <button type="button" class="add-note-btn" id="noteAdder" onclick="openNoteDialog()">➕</button>
+
+
+</body>
+</html>

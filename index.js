@@ -33,13 +33,13 @@ function saveNote(event){
     } 
     else{
         const today = new Date();
-        const options = { year: 'numeric', month: 'long', day: 'numeric' };
+        const timestamp = today.toLocaleString('en-US', {year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true});
 
         notes.unshift({
             id: generateID(),
             title: title,
             content: content,
-            date: today.toLocaleDateString('en-US', options),
+            date: timestamp,
         });
     }
 
@@ -47,7 +47,7 @@ function saveNote(event){
 
     saveNotes()
     renderNotes()
-    closeNoteDialog()
+    noteDialog.close()
 }
 
 
@@ -97,7 +97,7 @@ function renderNotes() {
             <h3 class="note-title">${note.title}</h3>
             <p class="note-content">${note.content}</p>
             <div class="note-card-actions">
-                <h4 class = "note-date" id = "noteDate"> Created : ${note.date}</h4>            
+                <h4 class = "note-date" id = "noteDate"> ${note.date}</h4>            
                 <button class="expand-btn" onclick="openExpandedDialog('${note.id}')" title="Expand Note">🔍</button>
                 <button class="edit-btn" onclick="openNoteDialog('${note.id}')" title="Edit Note">✏️</button>
                 <button class="delete-btn" onclick="deleteNote('${note.id}', event)" title="Delete Note">🗑️</button>
@@ -144,13 +144,25 @@ function openNoteDialog(noteId = null) {
     titleInput.focus()
 }
 
-function closeNoteDialog() {
-    noteDialog.close()
+function closeDialog(event) {
+  const dialog = event.currentTarget.closest("dialog");
+  dialog?.close();
 }
 
-function closeNoteDialog2() {
-    noteDialog2.close()
-}
+
+const closeBtns = document.querySelectorAll('.close-btn');
+
+closeBtns.forEach((btn) => {
+  btn.addEventListener('click', closeDialog);
+});
+
+const cancelBtns = document.querySelectorAll('.cancel-btn');
+
+cancelBtns.forEach((btn) => {
+  btn.addEventListener('click', closeDialog);
+});
+
+
 
 document.addEventListener('DOMContentLoaded', function(){
     notes = loadNotes()

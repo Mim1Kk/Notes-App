@@ -1,19 +1,35 @@
 :root {
-  --bg-page: #ede0ce;
-  --accent: #b85028;
-  --accent-hover: #9a3f1c;
-  --surface-subtle: #e3d2bc;
-  --text-primary: #2c1e16;
-  --surface-elevated: #f7efe4;
+  --dust-grey: #d6ccc2ff;
+  --dust-grey-2: #ded6ceff;
+  --dust-grey-3: #e5ded8ff;
+  --parchment: #eeeae6ff;
+  --powder-petal: #e3d5caff;
+  --linen: #f5ebe0ff;
+
+  --bg-page: var(--linen);
+  --surface-elevated: var(--parchment);
+  --surface-subtle: var(--dust-grey-3);
+  --border-color: var(--dust-grey);
+  --accent: #4a423b;
+  --accent-hover: #332d28;
+  --accent-secondary: #6e6359;
+  --text-primary: #292420;
+  --btn-text: var(--linen);
+
+  --header-bg: rgba(238, 234, 230, 0.85);
+  --actions-bg: rgba(245, 235, 224, 0.92);
+  --shadow-color: rgba(41, 36, 32, 0.08);
+  --backdrop-bg: rgba(41, 36, 32, 0.4);
 }
 
 body {
+  position:relative;
   background-color: var(--bg-page);
   color: var(--text-primary);
   margin: 0;
   padding: 0;
-
-  font-family:"Lato", sans-serif;
+  font-family: "Shantell Sans", cursive, "Lato", sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 header {
@@ -23,31 +39,66 @@ header {
   justify-content: space-between;
   padding: 0 1rem;
   margin-bottom: 2.3em;
-  background: rgba(227, 210, 188, 0.72);
+  background: var(--header-bg);
+  color: var(--text-primary);
   backdrop-filter: blur(5px) saturate(180%);
   -webkit-backdrop-filter: blur(5px) saturate(180%);
-  border: 1px solid var(--surface-subtle);
+  border: 1px solid var(--border-color);
+  border-bottom: 3px solid var(--accent);
   border-radius: 0 0 1em 1em;
-  box-shadow: 0 8px 32px rgba(44, 30, 22, 0.12);
+  box-shadow: 0 8px 32px var(--shadow-color);
 }
 
-button {
+
+a:link, a:visited{
+  text-decoration: none;
+  color:var(--text-primary);
+}
+
+
+a:active{
+  font-weight:bolder;
+}
+
+
+
+button,a.page-sections,.page-sections {
   background-color: var(--accent);
-  color: var(--surface-elevated);
+  color: var(--btn-text);
   border: none;
   border-radius: 12px;
   padding: 0.65rem 1.25rem;
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
-button:hover {
+button:hover,a.page-sections:hover,.page-sections:hover {
+  background-color: var(--accent-hover);
+  transform:scale(1.05);
+}
+
+header button {
+  background-color: var(--accent);
+  color: var(--btn-text);
+}
+
+header button:hover {
   background-color: var(--accent-hover);
 }
 
+#homePage{
+  transition: font-size 0.2s ease, transform 0.15s ease;
+}
+
+#homePage:hover{
+  transform:scale(1.05);
+  font-size:150%;
+}
+
 .empty-state {
-  font-family:inherit;
+  font-family: inherit;
   grid-column: 1 / -1;
   text-align: center;
   padding: 4rem 1rem;
@@ -67,38 +118,37 @@ button:hover {
   max-height: 400px;
   padding: 1.5rem;
   background-color: var(--surface-elevated);
-  
-  
-  
-  border: 1px solid var(--surface-subtle);
+  border: 1px solid var(--border-color);
   border-radius: 16px;
-  box-shadow: 0 4px 12px rgba(44, 30, 22, 0.07);
-
-  position:relative;
+  box-shadow: 0 4px 12px var(--shadow-color);
+  position: relative;
   overflow: hidden;
-
-  transition: 
-    transform 0.6s ease-in-out, 
-    opacity 0.4s ease-in-out;
+  transition:
+    transform 0.6s ease-in-out,
+    opacity 0.4s ease-in-out,
+    border-color 0.3s ease-in-out,
+    box-shadow 0.3s ease-in-out;
 }
 
-.note-card.delete{
+.note-card.delete {
   opacity: 0;
   transform: scale(0);
   pointer-events: none;
 }
 
 .note-card:hover {
-  transform:scale(1.1);
-  .note-card-actions{
-    opacity: 1;
-  }
+  transform: scale(1.1);
+  border-color: var(--accent-secondary);
+  box-shadow: 0 12px 24px rgba(74, 66, 59, 0.16);
+}
+
+.note-card:hover .note-card-actions {
+  opacity: 1;
 }
 
 .note-title {
   font-size: 1.5rem;
   line-height: 1.3;
-
   color: var(--text-primary);
 }
 
@@ -111,41 +161,41 @@ button:hover {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 4;
+  white-space: pre-wrap;
   overflow: hidden;
 }
 
 .note-card-actions {
   position: absolute;
-  bottom: 0px;
-  right:0;
-  left:0;
+  bottom: 0;
+  right: 0;
+  left: 0;
   min-width: 200px;
-  height: 35px;
-
-  margin-top: auto;
-  padding: 12px 24px;
+  height: 40px;
+  padding: 24px 24px 12px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-
-  background-color:rgba(237, 224, 206, 0.6);
-  box-shadow: 0 -20px 10px rgba(237, 224, 206, 0.6);
-
   gap: 0.5rem;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--surface-elevated) 35%
+  );
+  box-shadow: none;
   opacity: 0;
   transition: opacity 0.3s ease-in-out;
 }
 
-.note-date,#ex-Date {
+.note-date,
+#ex-Date {
   margin-right: auto;
   font-weight: 500;
   font-size: 0.75rem;
   line-height: 1.3;
   color: var(--text-primary);
-  opacity: 0.75;
+  opacity: 0.85;
 }
-
-
 
 @media (hover: none) {
   .note-card-actions {
@@ -153,7 +203,9 @@ button:hover {
   }
 }
 
-.edit-btn,.delete-btn,.expand-btn {
+.edit-btn,
+.delete-btn,
+.expand-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -168,63 +220,87 @@ button:hover {
   font-weight: 600;
 }
 
-.edit-btn:hover {
-  background-color: var(--bg-page);
-}
-
+.edit-btn:hover,
 .expand-btn:hover {
-  background-color: var(--bg-page);
+  background-color: var(--accent-secondary);
+  color: var(--btn-text);
 }
 
 .delete-btn:hover {
   background-color: var(--accent);
-  color: var(--surface-elevated);
+  color: var(--btn-text);
 }
+
+.add-note-btn{
+
+  position: sticky;
+  bottom: 20px;
+  left: -30px;
+  z-index: 100;
+
+  min-height:50px;
+  height:60px;
+  
+  min-width:50px;
+  height:60px;
+
+
+  border:none;
+  border-radius:100%;
+  margin: 0.5rem;
+  cursor: pointer;
+}
+
+
 
 dialog {
   box-sizing: border-box;
   margin: auto;
   inset: 0;
-  border: 1px solid var(--surface-subtle);
+  border: 1px solid var(--border-color);
   border-radius: 20px;
   padding: 0;
   background: var(--surface-elevated);
   color: var(--text-primary);
   max-width: 480px;
   width: 92vw;
-  box-shadow: 0 24px 48px -12px rgba(44, 30, 22, 0.25);
-
+  box-shadow: 0 24px 48px -12px var(--shadow-color);
   opacity: 0;
-  transition: 
+  transition:
     0.25s opacity,
     0.25s display allow-discrete,
     0.25s overlay allow-discrete;
+}
 
-  &::backdrop {
-    transition: opacity 0.2s;
-  }
+dialog::backdrop {
+  background: var(--backdrop-bg);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: opacity 0.2s;
+}
 
-  &:not(:open) {
+dialog:not(:open) {
+  opacity: 0;
+}
+
+dialog:not(:open)::backdrop {
+  opacity: 0;
+}
+
+dialog:open {
+  opacity: 1;
+}
+
+dialog:open::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  dialog:open {
     opacity: 0;
-    &::backdrop {
-      opacity: 0;
-    }
   }
-
-  &:open {
-    opacity: 1;
-    &::backdrop {
-      opacity: 1;
-    }
-  }
-  
-  @starting-style {
-    &:open {
-      opacity: 0;
-      &::backdrop {
-        opacity: 0;
-      }
-    }
+  dialog:open::backdrop {
+    opacity: 0;
   }
 }
 
@@ -232,14 +308,12 @@ dialog * {
   box-sizing: border-box;
 }
 
-dialog::backdrop {
-  background: rgba(44, 30, 22, 0.42);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-}
-
 .dialog-content {
   padding: 2rem;
+}
+
+#ex-Content{
+  white-space:pre-wrap;
 }
 
 .dialog-header {
@@ -276,7 +350,9 @@ dialog::backdrop {
   background: var(--surface-subtle);
 }
 
-.noteForm, .noteTitle, .noteContent {
+.noteForm,
+.noteTitle,
+.noteContent {
   width: 100%;
   margin-bottom: 1.25rem;
   display: flex;
@@ -292,23 +368,24 @@ dialog::backdrop {
   color: var(--text-primary);
 }
 
-.form-Title,.form-TextArea {
+.form-Title,
+.form-TextArea {
   font-family: inherit;
-
   width: 100%;
   padding: 0.75rem 1rem;
-  border: 1.5px solid var(--surface-subtle);
+  border: 1.5px solid var(--border-color);
   border-radius: 12px;
   font-size: 0.95rem;
   background: var(--bg-page);
   color: var(--text-primary);
 }
 
-.form-Title:focus,.form-TextArea:focus {
+.form-Title:focus,
+.form-TextArea:focus {
   outline: none;
   background: var(--surface-elevated);
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(184, 80, 40, 0.16);
+  box-shadow: 0 0 0 3px rgba(74, 66, 59, 0.2);
 }
 
 .form-TextArea {
@@ -323,28 +400,31 @@ dialog::backdrop {
   margin-top: 1.5rem;
 }
 
-.cancel-btn,.save-btn {
+.cancel-btn,
+.save-btn {
   padding: 0.65rem 1.25rem;
   border: none;
   border-radius: 12px;
+  font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
 }
 
 .cancel-btn {
-  background: var(--surface-subtle);
+  background-color: var(--surface-subtle);
   color: var(--text-primary);
 }
 
 .cancel-btn:hover {
-  background: var(--bg-page);
+  background-color: var(--border-color);
+  color: var(--text-primary);
 }
 
 .save-btn {
-  background: var(--accent);
-  color: var(--surface-elevated);
+  background-color: var(--accent);
+  color: var(--btn-text);
 }
 
 .save-btn:hover {
-  background: var(--accent-hover);
+  background-color: var(--accent-hover);
 }

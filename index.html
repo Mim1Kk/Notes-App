@@ -6,66 +6,25 @@
     <title>Quick Notes</title>
     <link rel="stylesheet" href="index.css">
     
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&family=Shantell+Sans:BNCE,INFM,SPAC@44,22,3.4&display=swap" rel="stylesheet">
 
     <script src="index.js" defer></script>
 </head>
 <body>
     
-    <header>
-        <h1>On Quack 🦆</h1>
+        <header>
+        <h1 id="page-title"><a href="index.html" id="homePage">On Quack 🦆</a></h1>
         <div>
-            <button type="button" class="add-note-btn" onclick="openNoteDialog()">➕</button>
+            <a href="note-section.html" class="page-sections">Your Notes</a>
+            <a href="to-do-section.html" class="page-sections">Your Tasks</a>
             <!--<button id="themeToggleBtn" class="theme-toggle-btn">🌙</button>-->
         </div>
     </header>
 
-    <main id="notesContainer"></main>
 
-    <dialog id="noteDialog" class="dialognotes">
-        <div class="mainDialog">
-            <div class="dialog-content">
-                <div class="dialog-header">
-                    <h2 class="dialog-title" id="dialogTitle"></h2>
-                    <button type="button" class="close-btn" onclick="closeNoteDialog()">×</button>
-                </div>
-                <form id="noteForm">
-                    <div id="noteTitle">
-                        <label for="noteTitleField" class="form-label">Title</label>
-                        <input type="text" placeholder="Enter note title..." id="noteTitleField" class="form-Title" required>
-                    </div>
-                    <div id="note-content">
-                        <label for="noteContent" class="form-label">Content</label>
-                        <textarea placeholder="Enter note content..." id="noteContent" class="form-TextArea" maxlength="1500"></textarea>
-                    </div>
-                    <div class="dialog-actions">
-                        <button type="button" class="cancel-btn" onclick="closeNoteDialog()">Cancel</button>
-                        <button type="submit" class="save-btn">Save Note</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </dialog>
-
-    <dialog id="noteDialog2" class="dialognotes">
-        <div class="mainDialog">
-            <div class="dialog-content">
-                <div class="dialog-header">
-                    <h2 class="note-title" id="ex-Title"></h2>
-                    <button type="button" class="close-btn" onclick="closeNoteDialog2()">×</button>
-                </div>
-                <div class="dialog-body">
-                    <p id="ex-Content"></p>
-                    <div class="dialog-actions">
-                        <p id="ex-Date"></p>
-                        <button type="button" class="cancel-btn" onclick="closeNoteDialog2()">Close</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </dialog>
-
+    <h1>Welcome to On Quack!! </h1>
+    
 </body>
 </html>
