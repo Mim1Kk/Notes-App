@@ -4,8 +4,25 @@ const titleInput = document.getElementById('noteTitleField');
 const contentInput = document.getElementById('noteContent');
 const noteForm = document.getElementById('noteForm');
 const noteContainer = document.getElementById('notesContainer');
+const sortSelect = document.getElementById('sort-select');
 
+const stars = document.querySelectorAll('#star')
+let importance_rating = 1;
 
+stars.forEach((item,index) => {
+    item.addEventListener('click', () => {
+        importance_rating = index + 1;
+        updateDiv();
+    })
+})
+
+const updateDiv = () => {
+    stars.forEach((item,index) => {
+        if(index < importance_rating) item.classList.add('active');
+        else item.classList.remove('active');
+
+    })
+}
 
 
 let notes = []
@@ -28,6 +45,7 @@ function saveNote(event){
                 ...notes[noteIndex],
                 title: title,
                 content: content,
+                importance: importance_rating,
             };
         }
     } 
@@ -40,11 +58,12 @@ function saveNote(event){
             title: title,
             content: content,
             date: timestamp,
+            importance: importance_rating,
         });
     }
 
 
-
+    sortNotes()
     saveNotes()
     renderNotes()
     noteDialog.close()
@@ -79,6 +98,25 @@ function loadNotes() {
     return savedNotes ? JSON.parse(savedNotes) : []
 }
 
+function sortNotes(){
+    const sortcategory = sortSelect.value;
+
+    notes.sort((i,j) => {
+        if(sortcategory === 'default'){
+            return Number(j.id) - Number(i.id);
+        }
+        if(sortcategory === 'date-desc'){
+            return Number(i.id) - Number(j.id);
+        }
+        if(sortcategory === 'imp-high'){
+            return Number(j.importance) - Number(i.importance);
+        }
+        if(sortcategory === 'imp-low'){
+            return Number(i.importance) - Number(j.importance);
+        }
+    });
+}
+
 
 function renderNotes() {
     if (notes.length === 0) {
@@ -93,8 +131,11 @@ function renderNotes() {
     }
 
     notesContainer.innerHTML = notes.map(note => `
-        <div class = "note-card" id="noteCard"> 
-            <h3 class="note-title">${note.title}</h3>
+        <div class = "note-card" id="noteCard">
+            <div class="note-card-header"> 
+                <h3 class="note-title">${note.title}</h3>
+                <h4 class="note-importance">${'✦'.repeat(note.importance)}</h4>
+            </div>
             <p class="note-content">${note.content}</p>
             <div class="note-card-actions">
                 <h4 class = "note-date" id = "noteDate"> ${note.date}</h4>            
@@ -124,12 +165,19 @@ function openExpandedDialog(noteId){
 
 function openNoteDialog(noteId = null) {
     
+    stars.forEach((item,index) => {
+        item.classList.remove('active');
+    })
+
     if(noteId){
         const noteToEdit = notes.find(note => note.id === noteId)
         editingNoteID = noteId
         document.getElementById('dialogTitle').textContent = 'Edit Note'
         titleInput.value = noteToEdit.title
         contentInput.value = noteToEdit.content
+        for(let i = 0; i < noteToEdit.importance;i++){
+            stars[i].classList.add('active');
+        }
     }
 
     else{
@@ -164,11 +212,18 @@ cancelBtns.forEach((btn) => {
 
 
 
-document.addEventListener('DOMContentLoaded', function(){
-    notes = loadNotes()
-    renderNotes()
-    
-    noteForm.addEventListener('submit',saveNote);   
+document.addEventListener('DOMContentLoaded', function() {
+    notes = loadNotes();
+    sortNotes(); // <-- Applies default sort on initial load
+    renderNotes();
+
+    // Re-sort and re-render whenever the user changes the dropdown
+    sortSelect.addEventListener('change', function() {
+        sortNotes();
+        renderNotes();
+    });
+
+    noteForm.addEventListener('submit', saveNote);   
 
     [noteDialog, noteDialog2].forEach(dialog => {
         dialog.addEventListener('click', function (event) {
