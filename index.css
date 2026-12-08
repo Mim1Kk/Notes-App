@@ -179,6 +179,13 @@ header button:hover {
   overflow: hidden;
 }
 
+.blurred{
+  filter: blur(5px);
+  user-select: none;
+  pointer-events: none;
+}
+
+
 .note-card-actions {
   position: absolute;
   bottom: 0;
@@ -377,7 +384,8 @@ dialog * {
 
 .noteForm,
 .noteTitle,
-.noteContent {
+.noteContent,
+#notePassword{
   width: 100%;
   margin-bottom: 1.25rem;
   display: flex;
