@@ -2,9 +2,7 @@
 
 On Quack is a small notes and to-do app I built with plain HTML, CSS and JavaScript. You can write notes, rate how important they are, lock private ones behind a password, and keep a separate list of tasks. Everything is saved in your browser, so there's no account and no server.
 
-<!-- Add your live demo link here once GitHub Pages is on (it should be https://mim1kk.github.io/Notes-App/):
 **Try it live:** https://mim1kk.github.io/Notes-App/index.html
--->
 
 > **Status:** notes and tasks both work. I'm still polishing the mobile layout (see [What's next](#whats-next)).
 
