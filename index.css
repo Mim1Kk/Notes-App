@@ -1,29 +1,39 @@
+/* ---------Variables & Theme--------- */
 :root {
-  --dust-grey: #d6ccc2ff;
-  --dust-grey-2: #ded6ceff;
-  --dust-grey-3: #e5ded8ff;
-  --parchment: #eeeae6ff;
-  --powder-petal: #e3d5caff;
-  --linen: #f5ebe0ff;
+  --eggshell: #faf3ddff;
+  --tea-green: #c8d5b9ff;
+  --muted-teal: #8fc0a9ff;
+  --tropical-teal: #68b0abff;
+  --jungle-teal: #4a7c59ff;
 
-  --bg-page: var(--linen);
-  --surface-elevated: var(--parchment);
-  --surface-subtle: var(--dust-grey-3);
-  --border-color: var(--dust-grey);
-  --accent: #4a423b;
-  --accent-hover: #332d28;
-  --accent-secondary: #6e6359;
-  --text-primary: #292420;
-  --btn-text: var(--linen);
+  --bg-page: var(--eggshell);
+  --surface-elevated: #f2ebd2;
+  --surface-subtle: hsl(from var(--eggshell) h s calc(l - 15));
+  --border-color: hsl(from var(--eggshell) h s calc(l - 20));
+  --accent: var(--jungle-teal);
+  --accent-hover: #386044;
+  --accent-secondary: var(--tropical-teal);
+  --text-primary: #213628;
+  --btn-text: var(--eggshell);
+  --delete-btn: #800011;
 
-  --header-bg: rgba(238, 234, 230, 0.85);
-  --actions-bg: rgba(245, 235, 224, 0.92);
-  --shadow-color: rgba(41, 36, 32, 0.08);
-  --backdrop-bg: rgba(41, 36, 32, 0.4);
+  --header-bg: rgba(200, 213, 185, 0.85);
+  --actions-bg: #faf3ddeb;
+  --shadow-color: rgba(33, 54, 40, 0.08);
+  --accent-glow: rgba(104, 176, 171, 0.22); 
+  --focus-ring: rgba(104, 176, 171, 0.28); 
+  --backdrop-bg: rgba(33, 54, 40, 0.4);
+
+  --star-active: #F59E0B; 
+  --star-hover: #FBBF24; 
+  --star-inactive-hover: var(--tea-green);
 }
 
+/* ----------------------------------- */
+
+/* ---------Base & Header--------- */
 body {
-  position:relative;
+  position: relative;
   background-color: var(--bg-page);
   color: var(--text-primary);
   margin: 0;
@@ -49,20 +59,19 @@ header {
   box-shadow: 0 8px 32px var(--shadow-color);
 }
 
-
-a:link, a:visited{
+a:link,
+a:visited {
   text-decoration: none;
-  color:var(--text-primary);
+  color: var(--text-primary);
 }
 
-
-a:active{
-  font-weight:bolder;
+a:active {
+  font-weight: bolder;
 }
 
-
-
-button,a.page-sections,.page-sections {
+button,
+a.page-sections,
+.page-sections {
   background-color: var(--accent);
   color: var(--btn-text);
   border: none;
@@ -74,27 +83,20 @@ button,a.page-sections,.page-sections {
   transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
-button:hover,a.page-sections:hover,.page-sections:hover {
+button:hover,
+a.page-sections:hover,
+.page-sections:hover {
   background-color: var(--accent-hover);
-  transform:scale(1.05);
+  transform: scale(1.05);
 }
 
-header button {
-  background-color: var(--accent);
-  color: var(--btn-text);
-}
-
-header button:hover {
-  background-color: var(--accent-hover);
-}
-
-#homePage{
+#homePage {
   transition: font-size 0.2s ease, transform 0.15s ease;
 }
 
-#homePage:hover{
-  transform:scale(1.05);
-  font-size:150%;
+#homePage:hover {
+  transform: scale(1.05);
+  font-size: 150%;
 }
 
 .empty-state {
@@ -103,7 +105,9 @@ header button:hover {
   text-align: center;
   padding: 4rem 1rem;
 }
+/* ------------------------------- */
 
+/* ---------Note cards--------- */
 #notesContainer {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -112,18 +116,16 @@ header button:hover {
 }
 
 .note-card {
-  position:absolute;
+  position: relative;
   display: flex;
   flex-direction: column;
   min-height: 200px;
   max-height: 400px;
-
   padding: 1.5rem;
   background-color: var(--surface-elevated);
   border: 1px solid var(--border-color);
   border-radius: 16px;
   box-shadow: 0 4px 12px var(--shadow-color);
-  position: relative;
   overflow: hidden;
   transition:
     transform 0.6s ease-in-out,
@@ -132,19 +134,18 @@ header button:hover {
     box-shadow 0.3s ease-in-out;
 }
 
-.note-card-header{
-  display:flex;
-  flex-direction:row;
-  justify-content:space-between;
+.note-card-header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
 }
 
-.note-importance{
-  color: #F59E0B;
-  font-size:20px;
+.note-importance {
+  color: var(--star-active);
+  font-size: 20px;
 }
 
-
-.note-card.delete {
+.note-card.delete { 
   opacity: 0;
   transform: scale(0);
   pointer-events: none;
@@ -153,10 +154,10 @@ header button:hover {
 .note-card:hover {
   transform: scale(1.1);
   border-color: var(--accent-secondary);
-  box-shadow: 0 12px 24px rgba(74, 66, 59, 0.16);
+  box-shadow: 0 12px 24px var(--accent-glow);
 }
 
-.note-card:hover .note-card-actions {
+.note-card:hover .container-card-actions {
   opacity: 1;
 }
 
@@ -179,14 +180,13 @@ header button:hover {
   overflow: hidden;
 }
 
-.blurred{
+.blurred {
   filter: blur(5px);
   user-select: none;
   pointer-events: none;
 }
 
-
-.note-card-actions {
+.container-card-actions {
   position: absolute;
   bottom: 0;
   right: 0;
@@ -219,11 +219,13 @@ header button:hover {
 }
 
 @media (hover: none) {
-  .note-card-actions {
+  .container-card-actions {
     opacity: 1;
   }
 }
+/* ---------------------------- */
 
+/* ---------Action buttons--------- */
 .edit-btn,
 .delete-btn,
 .expand-btn {
@@ -248,43 +250,38 @@ header button:hover {
 }
 
 .delete-btn:hover {
-  background-color: var(--accent);
+  background-color: var(--delete-btn);
   color: var(--btn-text);
 }
 
-.modify-btns{
-
+.modify-btns {
+  width: fit-content;
   position: sticky;
   bottom: 24px;
   left: -30px;
   z-index: 100;
-
-  padding:10px;
+  padding: 10px;
   margin: 0.1rem;
   cursor: pointer;
 }
 
-.add-note-btn, .filter-btn{
-  min-height:50px;
-  height:60px;
-  
-  min-width:50px;
-  height:60px;
-
-  aspect-ratio: 1 / 1;   /* Forces exact 1:1 square dimensions */
-  flex-shrink: 0;        /* Prevents flex containers from squishing the circles */
-  padding: 0;    
-
-  border:none;
+.add-note-btn,
+.filter-btn {
+  min-width: 50px;
+  min-height: 50px;
+  height: 60px;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  padding: 0;
+  border: none;
   border-radius: 50%;
-
-
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
+/* -------------------------------- */
 
-
+/* ---------Dialog & Form--------- */
 dialog {
   box-sizing: border-box;
   margin: auto;
@@ -297,7 +294,6 @@ dialog {
   max-width: 480px;
   width: 92vw;
   box-shadow: 0 24px 48px -12px var(--shadow-color);
-  opacity: 0;
   transition:
     0.25s opacity,
     0.25s display allow-discrete,
@@ -311,26 +307,18 @@ dialog::backdrop {
   transition: opacity 0.2s;
 }
 
-dialog:not(:open) {
+dialog:not(:open),
+dialog:not(:open)::backdrop { 
   opacity: 0;
 }
 
-dialog:not(:open)::backdrop {
-  opacity: 0;
-}
-
-dialog:open {
-  opacity: 1;
-}
-
-dialog:open::backdrop {
+dialog:open,
+dialog:open::backdrop { 
   opacity: 1;
 }
 
 @starting-style {
-  dialog:open {
-    opacity: 0;
-  }
+  dialog:open,
   dialog:open::backdrop {
     opacity: 0;
   }
@@ -344,8 +332,8 @@ dialog * {
   padding: 2rem;
 }
 
-#ex-Content{
-  white-space:pre-wrap;
+#ex-Content {
+  white-space: pre-wrap;
 }
 
 .dialog-header {
@@ -385,7 +373,7 @@ dialog * {
 .noteForm,
 .noteTitle,
 .noteContent,
-#notePassword{
+#notePassword {
   width: 100%;
   margin-bottom: 1.25rem;
   display: flex;
@@ -418,7 +406,7 @@ dialog * {
   outline: none;
   background: var(--surface-elevated);
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(74, 66, 59, 0.2);
+  box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
 .form-TextArea {
@@ -429,36 +417,35 @@ dialog * {
 .dialog-actions {
   display: flex;
   gap: 0.75rem;
-  justify-content:space-around;
+  justify-content: space-around;
   margin-top: 1.5rem;
 }
 
-  #starContainer {
-    display: inline-flex;
-    gap: 4px;
-    font-size: 28px;
-    font-family: Arial, Helvetica, sans-serif;
-  }
+#starContainer {
+  display: inline-flex;
+  gap: 4px;
+  font-size: 28px;
+  font-family: Arial, Helvetica, sans-serif;
+}
 
-  #starContainer > div {
-    color:var(--dust-grey);
-    transition: color 150ms ease, transform 3s ease;
-  }
+#starContainer > div {
+  color: var(--dust-grey);
+  transition: color 150ms ease, transform 150ms ease; 
+}
 
-  #starContainer > div.active {
-    color: #F59E0B;
-  }
+#starContainer > div.active {
+  color: var(--star-active); 
+}
 
-  #starContainer:hover > div.active {
-    color: #E5E7EB;
-  }
+#starContainer:hover > div.active {
+  color: var(--star-inactive-hover); 
+}
 
-  #starContainer > div:hover,
-  #starContainer > div:has(~ div:hover) {
-    color: #FBBF24 !important;
-    transform: scale(1.2);
-  }
-
+#starContainer > div:hover,
+#starContainer > div:has(~ div:hover) {
+  color: var(--star-hover) !important; 
+  transform: scale(1.2);
+}
 
 .cancel-btn,
 .save-btn {
@@ -476,8 +463,8 @@ dialog * {
 }
 
 .cancel-btn:hover {
-  background-color: var(--border-color);
-  color: var(--text-primary);
+  background-color: var(--delete-btn);
+  color:aliceblue;
 }
 
 .save-btn {
@@ -488,21 +475,22 @@ dialog * {
 .save-btn:hover {
   background-color: var(--accent-hover);
 }
+/* ------------------------------- */
 
+/* ---------Sort controls--------- */
 .controls {
   margin: 0 0 20px 2rem;
   display: flex;
   align-items: center;
   gap: 10px;
-
 }
 
 select {
   padding: 8px 12px;
   font-size: 16px;
-  border: 1px solid #ccc;
+  border: 1px solid #ccc; 
   border-radius: 6px;
-  background-color:var(--powder-petal);
+  background-color: var(--powder-petal);
   cursor: pointer;
 }
 
@@ -515,8 +503,107 @@ select {
 .item {
   padding: 12px 16px;
   margin-bottom: 8px;
-  background-color: #f8f9fa;
-  border: 1px solid #e9ecef;
+  background-color: #f8f9fa; 
+  border: 1px solid #e9ecef; 
   border-radius: 6px;
 }
+/* ------------------------------- */
 
+/* ---------Task classes--------- */
+
+
+.task-item {
+   filter: brightness(1) grayscale(0);
+  list-style: none;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 1rem 0.75rem;
+  transition: transform 0.35s ease, opacity 0.35s ease,filter 0.2s ease;
+}
+
+.task-item.done {
+  filter: brightness(0.86) grayscale(0.35);
+  pointer-events: none;
+  user-select: none;
+}
+
+.task-item.delete { 
+  opacity: 0;
+  transform: scale(0);
+  pointer-events: none;
+}
+
+.task-container {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 0.5rem;
+  padding: 1rem;
+  background-color: var(--surface-elevated);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  box-shadow: 0 4px 12px var(--shadow-color);
+  transition: border-color 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
+}
+
+.task-container input[type="checkbox"] {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  align-self: center;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.task-container:hover {
+  border-color: var(--accent-secondary);
+  transform: scale(1.02);
+}
+
+.task-body {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.task-title {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.task-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.task-date {
+  font-size: 0.75rem;
+  opacity: 0.85;
+  width: 85px;
+  height: 50px;
+}
+
+.task-container input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.task-item.done .task-title {
+  text-decoration: line-through;
+  opacity: 0.65;
+}
+/* ------------------------------ */

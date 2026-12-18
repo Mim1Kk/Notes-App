@@ -8,7 +8,7 @@ const noteForm = document.getElementById('noteForm');
 const noteContainer = document.getElementById('notesContainer');
 const sortSelect = document.getElementById('sort-select');
 
-const stars = document.querySelectorAll('#star');
+const stars = document.querySelectorAll('.star');
 let importance_rating = 1;
 
 stars.forEach((item, index) => {
@@ -91,12 +91,12 @@ function saveNote(event) {
     }
 
     sortNotes();
-    saveNotes();
+    saveTasks();
     renderNotes();
     noteEditorDialog.close();
 }
 
-function saveNotes() {
+function saveTasks() {
     return localStorage.setItem('quickNotes', JSON.stringify(notes));
 }
 
@@ -106,7 +106,7 @@ function deleteNote(noteId, event) {
 
     setTimeout(() => {
         notes = notes.filter(note => note.id !== noteId);
-        saveNotes();
+        saveTasks();
         renderNotes();
     }, 400);
 }
@@ -161,7 +161,7 @@ function renderNotes() {
                         <h4 class="note-importance">${'✦'.repeat(note.importance)}</h4>
                     </div>
                     <p class="note-content">${note.content}</p>
-                    <div class="note-card-actions">
+                    <div class="container-card-actions">
                         <h4 class="note-date" id="noteDate">${note.date}</h4>            
                         <button class="expand-btn" onclick="openExpandedDialog('${note.id}')" title="Expand Note">🔍</button>
                         <button class="edit-btn" onclick="openNoteDialog('${note.id}')" title="Edit Note">✏️</button>
@@ -177,7 +177,7 @@ function renderNotes() {
                         <h4 class="note-importance">${'✦'.repeat(note.importance)}</h4>
                     </div>
                     <p class="note-content blurred">${note.content}</p>
-                    <div class="note-card-actions">
+                    <div class="container-card-actions">
                         <h4 class="note-date" id="noteDate">${note.date}</h4>            
                         <button class="expand-btn" onclick="openExpandedDialog('${note.id}')" title="Expand Note">🔍</button>
                         <button class="edit-btn" onclick="openNoteDialog('${note.id}')" title="Edit Note">✏️</button>
